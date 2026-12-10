@@ -1,0 +1,13 @@
+
+pandas
+numpy
+matplotlib
+seaborn
+plotly
+streamlit
+sqlalchemy
+psycopg2-binary
+python-dotenv
+scikit-learn
+pytest
+jupyter
