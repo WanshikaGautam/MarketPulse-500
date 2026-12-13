@@ -4,7 +4,7 @@ __pycache__/
 *.py[cod]
 *.pyo
 
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
 env/
@@ -12,23 +12,27 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
-# Environment variables and secrets
+# Secrets
 .env
 .env.*
 
-# Data files
-data/processed/
+# Processed datasets
+data/processed/*
+!data/processed/nifty_500_cleaned.csv
+
+# Large data files
 *.parquet
 
-# Model files
+# Model artifacts
 *.joblib
 *.pkl
+!models/xgboost_tuned_model.pkl
 
 # IDE
 .vscode/
 .idea/
 
-# OS files
+# OS
 .DS_Store
 Thumbs.db
 

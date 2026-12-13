@@ -1,0 +1,11 @@
+[
+    "daily_return",
+    "price_vs_sma_5",
+    "price_vs_sma_20",
+    "rsi_14",
+    "macd_pct",
+    "macd_signal_pct",
+    "macd_histogram_pct",
+    "volatility_10",
+    "log_volume_ratio_20"
+]
