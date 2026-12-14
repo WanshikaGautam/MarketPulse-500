@@ -1,5 +1,8 @@
 # MarketPulse-500
 
+🚀 **Live Demo:** [MarketPulse-500](https://marketpulse-500-frxktc94zfsxg72jjaaqrt.streamlit.app/)
+
+
 ### NIFTY 500 Stock Analytics, Machine Learning & Model Research Platform
 
 MarketPulse-500 is a Python-based stock market analytics and machine learning research project focused on historical data analysis of NIFTY 500 constituents. It combines market data collection, data cleaning, technical indicator engineering, PostgreSQL analytics, machine learning experimentation, walk-forward evaluation, and model explainability.
