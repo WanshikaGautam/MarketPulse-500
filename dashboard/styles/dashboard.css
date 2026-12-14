@@ -1,324 +1,629 @@
 
-.dashboard-page {
-  width: 100%;
-  max-width: 1500px;
-  margin: 0 auto;
-  color: var(--text);
+/* ==========================================================
+   MARKETPULSE 500 — DASHBOARD STYLES
+   Theme: Ivory & Emerald
+========================================================== */
+
+
+/* ==========================================================
+   1. MAIN CONTENT AREA
+========================================================== */
+
+.main .block-container {
+    max-width: 1500px;
+    padding-top: 2.2rem;
+    padding-bottom: 3rem;
+    padding-left: 3.2rem;
+    padding-right: 3.2rem;
 }
 
-/* Header */
+.dashboard-page {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    color: var(--text);
+}
+
+
+/* ==========================================================
+   2. PAGE HEADER
+========================================================== */
+
 .dashboard-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dashboard-header .eyebrow {
+    color: var(--primary-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    margin-bottom: 9px;
 }
 
 .dashboard-header h1 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 30px;
-  font-weight: 700;
-  margin: 7px 0;
+    font-family: var(--font-heading);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+    margin: 7px 0 9px;
 }
 
 .dashboard-subtitle {
-  color: var(--muted);
-  font-size: 13px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
 }
 
-.refresh-button {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 17px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--primary-dark);
-  font-size: 12px;
-  font-weight: 600;
-  transition: 0.2s ease;
+
+/* ==========================================================
+   3. SECTION HEADINGS
+========================================================== */
+
+.section-heading {
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    margin: 12px 0 5px;
 }
 
-.refresh-button:hover {
-  background: var(--primary-light);
+.section-caption {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 15px;
 }
 
-.refresh-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+.main h3 {
+    font-family: var(--font-heading);
+    color: var(--text);
+    font-weight: 600;
 }
 
-/* Loading and error */
-.dashboard-message {
-  padding: 14px 17px;
-  margin-bottom: 20px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  color: var(--muted);
-  font-size: 13px;
+.main h4 {
+    font-family: var(--font-heading);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
 }
 
-.error-message {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #a35e52;
-  background: #fff8f5;
-  border-color: #f0ded8;
+
+/* ==========================================================
+   4. STREAMLIT METRIC CARDS
+========================================================== */
+
+[data-testid="stMetric"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    padding: 20px 19px;
+    min-height: 112px;
+
+    box-shadow: 0 4px 16px rgba(23, 43, 77, 0.035);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
 }
 
-/* KPI Cards */
+[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+    border-color: #C7DFD2;
+    box-shadow: 0 9px 23px rgba(23, 43, 77, 0.065);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: clamp(21px, 2vw, 29px);
+    font-weight: 600;
+    letter-spacing: -0.7px;
+}
+
+[data-testid="stMetricDelta"] {
+    font-size: 11px;
+}
+
+
+/* ==========================================================
+   5. DATAFRAME / TABLE
+========================================================== */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #FFFFFF;
+}
+
+[data-testid="stDataFrame"] iframe {
+    border-radius: 12px;
+}
+
+[data-testid="stTable"] {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+
+/* ==========================================================
+   6. INPUTS — SEARCH, SELECT, MULTISELECT
+========================================================== */
+
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input {
+    background: #FFFFFF;
+    color: var(--text);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    font-size: 12px;
+    min-height: 42px;
+}
+
+[data-testid="stTextInput"] input:focus,
+[data-testid="stNumberInput"] input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(22, 133, 107, 0.12);
+}
+
+[data-testid="stSelectbox"] > div > div,
+[data-testid="stMultiSelect"] > div > div {
+    background: #FFFFFF;
+    border-color: var(--border-light);
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+[data-testid="stMultiSelect"] span[data-baseweb="tag"] {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-radius: 7px;
+}
+
+
+/* ==========================================================
+   7. SLIDER
+========================================================== */
+
+[data-testid="stSlider"] {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+[data-testid="stSlider"] [data-baseweb="slider"] div[role="slider"] {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+[data-testid="stSlider"] [data-baseweb="slider"] div[data-testid="stTickBar"] {
+    background: var(--border);
+}
+
+
+/* ==========================================================
+   8. BUTTONS
+========================================================== */
+
+.stButton > button,
+.stDownloadButton > button {
+    min-height: 40px;
+    padding: 9px 16px;
+
+    background: #FFFFFF;
+    color: var(--primary-dark);
+
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.stButton > button:focus,
+.stDownloadButton > button:focus {
+    box-shadow: 0 0 0 2px rgba(22, 133, 107, 0.14);
+}
+
+
+/* ==========================================================
+   9. PLOTLY CHART CONTAINERS
+========================================================== */
+
+[data-testid="stPlotlyChart"] {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    padding: 10px;
+
+    box-shadow: 0 4px 16px rgba(23, 43, 77, 0.025);
+    overflow: hidden;
+}
+
+[data-testid="stPlotlyChart"] > div {
+    border-radius: 12px;
+}
+
+
+/* ==========================================================
+   10. DIVIDERS
+========================================================== */
+
+.main hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 25px 0;
+    opacity: 1;
+}
+
+
+/* ==========================================================
+   11. ALERTS — INFO, SUCCESS, WARNING, ERROR
+========================================================== */
+
+[data-testid="stAlert"] {
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 12px;
+}
+
+[data-testid="stAlert"][kind="info"] {
+    background: #EFF5FB;
+    border: 1px solid #DCE8F5;
+}
+
+[data-testid="stAlert"][kind="success"] {
+    background: #EFF8F3;
+    border: 1px solid #DCEFE4;
+}
+
+[data-testid="stAlert"][kind="warning"] {
+    background: #FFF8EC;
+    border: 1px solid #F1E5C9;
+}
+
+[data-testid="stAlert"][kind="error"] {
+    background: #FFF2F0;
+    border: 1px solid #F1DAD6;
+}
+
+
+/* ==========================================================
+   12. CUSTOM KPI CARDS — OPTIONAL REUSABLE CLASSES
+========================================================== */
+
 .kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 17px;
-  margin-bottom: 25px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 25px;
 }
 
 .kpi-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 22px 19px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  box-shadow: 0 4px 16px rgba(55, 65, 50, 0.025);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    padding: 22px 19px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    box-shadow: var(--shadow);
+    transition: 0.2s ease;
 }
 
 .kpi-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(55, 65, 50, 0.07);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(23, 43, 77, 0.07);
 }
 
 .kpi-icon {
-  width: 43px;
-  height: 43px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
 }
 
-.kpi-icon.sage {
-  background: #e8eee6;
-  color: #617e64;
+.kpi-icon.sage,
+.kpi-icon.green {
+    background: var(--primary-light);
+    color: var(--primary-dark);
 }
 
 .kpi-icon.blue {
-  background: #e9eef1;
-  color: #718a9a;
-}
-
-.kpi-icon.green {
-  background: #e7f0e8;
-  color: #54805c;
+    background: #EAF1F9;
+    color: var(--accent-blue);
 }
 
 .kpi-icon.red {
-  background: #f5e9e5;
-  color: #b4786a;
+    background: #FCEDEC;
+    color: var(--negative);
 }
 
 .kpi-details p {
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 7px;
 }
 
 .kpi-details h2 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 27px;
-  font-weight: 700;
-  line-height: 1.1;
-  margin-bottom: 7px;
+    font-family: var(--font-heading);
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 7px;
 }
 
 .kpi-details span {
-  font-size: 10px;
-  color: #9a9e96;
+    font-size: 10px;
+    color: var(--muted);
 }
 
-/* Dashboard chart layout */
+
+/* ==========================================================
+   13. CUSTOM DASHBOARD CARDS — OPTIONAL
+========================================================== */
+
 .dashboard-charts {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 20px;
-  align-items: stretch;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 20px;
+    align-items: stretch;
 }
 
 .dashboard-card {
-  min-width: 0;
-  padding: 23px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  box-shadow: 0 4px 16px rgba(55, 65, 50, 0.025);
+    min-width: 0;
+    padding: 23px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    box-shadow: var(--shadow);
 }
 
 .card-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
 .card-heading h3 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 5px;
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
 }
 
 .card-heading p {
-  font-size: 11px;
-  color: var(--muted);
+    font-size: 11px;
+    color: var(--muted);
 }
 
 .card-icon {
-  width: 37px;
-  height: 37px;
-  border-radius: 11px;
-  background: var(--primary-light);
-  color: var(--primary-dark);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
 }
 
 .positive-icon {
-  background: #e8f1e8;
-  color: #54805c;
+    background: var(--primary-light);
+    color: var(--positive);
 }
 
 .negative-icon {
-  background: #f6eae6;
-  color: #b4786a;
+    background: #FCEDEC;
+    color: var(--negative);
 }
 
-/* Chart containers */
+
+/* ==========================================================
+   14. CHART PLACEHOLDERS
+========================================================== */
+
 .chart-container {
-  width: 100%;
-  min-width: 0;
+    width: 100%;
+    min-width: 0;
 }
 
 .chart-placeholder {
-  min-height: 240px;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  text-align: center;
-  color: #9a9e96;
-  font-size: 12px;
-  background: #fafaf7;
-  border-radius: 11px;
+    min-height: 240px;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+
+    text-align: center;
+    color: var(--muted);
+
+    background: #F7F9F6;
+    border: 1px dashed var(--border-light);
+    border-radius: 11px;
+
+    font-size: 12px;
 }
 
-/* Gainers and losers */
+
+/* ==========================================================
+   15. GAINERS AND LOSERS
+========================================================== */
+
 .movers-list {
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
 }
 
 .mover-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 0;
-  border-bottom: 1px solid #f0f0eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
 }
 
 .mover-row:last-child {
-  border-bottom: none;
+    border-bottom: none;
 }
 
 .mover-row > div:first-child {
-  min-width: 0;
+    min-width: 0;
 }
 
 .mover-row strong {
-  display: block;
-  font-size: 12px;
-  margin-bottom: 4px;
+    display: block;
+    font-size: 12px;
+    margin-bottom: 4px;
 }
 
 .mover-row span {
-  display: block;
-  max-width: 220px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 10px;
-  color: var(--muted);
+    display: block;
+    max-width: 220px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    font-size: 10px;
+    color: var(--muted);
 }
 
 .mover-value {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .mover-value.positive {
-  color: #5d9165;
+    color: var(--positive);
 }
 
 .mover-value.negative {
-  color: #bd786d;
+    color: var(--negative);
 }
 
-/* Footer */
+
+/* ==========================================================
+   16. FOOTER
+========================================================== */
+
 .dashboard-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  margin-top: 27px;
-  padding: 18px 2px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: 27px;
+    padding: 18px 2px;
+
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
 }
 
-/* Responsive layout */
+
+/* ==========================================================
+   17. RESPONSIVE LAYOUT
+========================================================== */
+
 @media (max-width: 1100px) {
-  .kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+
+    .main .block-container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 850px) {
-  .dashboard-charts {
-    grid-template-columns: 1fr;
-  }
+
+    .dashboard-charts {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 600px) {
-  .dashboard-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
 
-  .dashboard-header h1 {
-    font-size: 25px;
-  }
+    .main .block-container {
+        padding: 1.3rem 1rem 2rem;
+    }
 
-  .kpi-grid {
-    grid-template-columns: 1fr;
-  }
+    .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 
-  .dashboard-card {
-    padding: 17px;
-  }
+    .dashboard-header h1 {
+        font-size: 25px;
+    }
 
-  .dashboard-footer {
-    flex-direction: column;
-  }
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card {
+        padding: 17px;
+    }
+
+    .dashboard-footer {
+        flex-direction: column;
+    }
+}
+
+
+/* ==========================================================
+   18. ACCESSIBILITY
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    [data-testid="stMetric"],
+    .kpi-card,
+    .stButton > button,
+    .stDownloadButton > button {
+        transition: none;
+    }
 }

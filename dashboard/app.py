@@ -6,12 +6,14 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
-# ==================================================
-# PROJECT CONFIGURATION
-# ==================================================
+
+# ============================================================
+# 1. PROJECT CONFIGURATION
+# ============================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DASHBOARD_DIR = Path(__file__).resolve().parent
+STYLES_DIR = DASHBOARD_DIR / "styles"
 
 sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -26,13 +28,54 @@ st.set_page_config(
 )
 
 
-# ==================================================
-# EXTERNAL CSS
-# ==================================================
+# ============================================================
+# 2. NAVIGATION CONFIGURATION
+# ============================================================
+
+PAGE_OPTIONS = [
+    "Home",
+    "Market Overview",
+    "Dataset Explorer",
+    "Stock Analysis",
+    "Investment Insights"
+]
+
+NAVIGATION_KEY = "marketpulse_navigation"
+
+
+def navigate_to(destination):
+    """Navigate from a Home page card."""
+
+    if destination in PAGE_OPTIONS:
+        st.session_state[NAVIGATION_KEY] = destination
+        st.query_params["page"] = destination
+
+
+def sync_sidebar_navigation():
+    """Update the URL when the sidebar selection changes."""
+
+    selected_page = st.session_state[NAVIGATION_KEY]
+
+    if selected_page in PAGE_OPTIONS:
+        st.query_params["page"] = selected_page
+
+
+# Initialize navigation before creating the radio widget.
+requested_page = st.query_params.get("page")
+
+if requested_page in PAGE_OPTIONS:
+    st.session_state[NAVIGATION_KEY] = requested_page
+
+elif NAVIGATION_KEY not in st.session_state:
+    st.session_state[NAVIGATION_KEY] = "Home"
+
+
+# ============================================================
+# 3. LOAD CSS
+# ============================================================
 
 def load_css():
-
-    styles_dir = DASHBOARD_DIR / "styles"
+    """Load the dashboard stylesheets."""
 
     css_files = [
         "global.css",
@@ -45,47 +88,27 @@ def load_css():
 
     for filename in css_files:
 
-        path = styles_dir / filename
+        css_path = STYLES_DIR / filename
 
-        if path.exists():
-            css_content += path.read_text(encoding="utf-8") + "\n"
+        if css_path.exists():
+            css_content += (
+                css_path.read_text(encoding="utf-8") + "\n"
+            )
 
-    st.markdown(
-        f"<style>{css_content}</style>",
-        unsafe_allow_html=True
-    )
+    if css_content:
+        st.html(f"<style>{css_content}</style>")
 
 
 load_css()
 
 
-# ==================================================
-# HTML COMPONENTS
-# ==================================================
-
-def render_html(filename):
-
-    path = DASHBOARD_DIR / "components" / filename
-
-    if not path.exists():
-        return False
-
-    html = path.read_text(encoding="utf-8").strip()
-
-    if not html:
-        return False
-
-    st.markdown(html, unsafe_allow_html=True)
-
-    return True
-
-
-# ==================================================
-# DATABASE
-# ==================================================
+# ============================================================
+# 4. DATABASE
+# ============================================================
 
 @st.cache_data(ttl=300)
 def load_stock_data():
+    """Load stock records from PostgreSQL."""
 
     engine = get_engine()
 
@@ -112,6 +135,7 @@ def load_stock_data():
     try:
         with engine.connect() as connection:
             data = pd.read_sql(query, connection)
+
     finally:
         engine.dispose()
 
@@ -123,18 +147,18 @@ try:
 
 except Exception as error:
     st.error("Unable to connect to PostgreSQL.")
-    st.code(str(error))
+    st.exception(error)
     st.stop()
 
 
 if df.empty:
-    st.warning("No stock records found.")
+    st.warning("No stock records were found in the database.")
     st.stop()
 
 
-# ==================================================
-# DATA PREPARATION
-# ==================================================
+# ============================================================
+# 5. DATA PREPARATION
+# ============================================================
 
 numeric_columns = [
     "open",
@@ -149,225 +173,324 @@ numeric_columns = [
 ]
 
 for column in numeric_columns:
-    df[column] = pd.to_numeric(df[column], errors="coerce")
+    df[column] = pd.to_numeric(
+        df[column],
+        errors="coerce"
+    )
 
 
 total_stocks = len(df)
+
 total_industries = df["industry"].nunique()
 
-gainers_count = int((df["change_pct"] > 0).sum())
-losers_count = int((df["change_pct"] < 0).sum())
+gainers_count = int(
+    (df["change_pct"] > 0).sum()
+)
+
+losers_count = int(
+    (df["change_pct"] < 0).sum()
+)
 
 
-# ==================================================
-# SIDEBAR
-# ==================================================
-
-with st.sidebar:
-
-    st.markdown(
-        """
-        <div class="brand">
-            <div class="brand-icon">↗</div>
-            <div class="brand-details">
-                <div class="brand-name">MarketPulse</div>
-                <div class="brand-subtitle">500 INTELLIGENCE</div>
-            </div>
-        </div>
-        <div class="nav-heading">WORKSPACE</div>
-        """,
-        unsafe_allow_html=True
-    )
-
-    page = st.radio(
-        "Navigation",
-        [
-            "Home",
-            "Market Overview",
-            "Dataset Explorer",
-            "Stock Analysis",
-            "Investment Insights"
-        ],
-        label_visibility="collapsed",
-        key="marketpulse_navigation"
-    )
-
-    st.divider()
-
-    st.markdown("**DATA SOURCE**")
-    st.success("PostgreSQL Connected")
-
-    st.caption(f"{total_stocks:,} stock records loaded")
-
-    if st.button("↻ Refresh Market Data", use_container_width=True):
-        st.cache_data.clear()
-        st.rerun()
-
-    st.divider()
-
-    st.markdown(
-        """
-        <div class="sidebar-footer">
-            <div class="footer-avatar">MP</div>
-            <div>
-                <strong>MarketPulse 500</strong>
-                <span>Market Intelligence Platform</span>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-
-# ==================================================
-# REUSABLE HEADER
-# ==================================================
+# ============================================================
+# 6. REUSABLE PAGE HEADER
+# ============================================================
 
 def page_header(eyebrow, title, subtitle):
+    """Render a consistent header across dashboard pages."""
 
-    st.markdown(
+    st.html(
         f"""
         <div class="dashboard-header">
             <div>
                 <div class="eyebrow">{eyebrow}</div>
                 <h1>{title}</h1>
-                <div class="dashboard-subtitle">{subtitle}</div>
+                <div class="dashboard-subtitle">
+                    {subtitle}
+                </div>
             </div>
         </div>
-        """,
-        unsafe_allow_html=True
+        """
     )
 
 
-# ==================================================
-# HOME
-# ==================================================
+# ============================================================
+# 7. HOME PAGE
+# ============================================================
 
-if page == "Home":
+def render_home_page():
+    """Render the Home page and functional navigation cards."""
 
-    if not render_html("home.html"):
+    # --------------------------------------------------------
+    # HOME HEADER
+    # --------------------------------------------------------
 
-        st.markdown(
-            """
-            <div class="home-page">
+    st.html(
+        """
+        <div class="home-page">
 
-                <div class="home-header">
-                    <div>
-                        <div class="eyebrow">
-                            MARKET INTELLIGENCE PLATFORM
-                        </div>
-                        <h1>Welcome to <span>MarketPulse 500</span></h1>
-                        <p class="header-description">
-                            Your workspace for exploring NIFTY 500
-                            market data, industry trends and stock performance.
-                        </p>
+            <div class="home-header">
+
+                <div>
+                    <div class="eyebrow">
+                        MARKET INTELLIGENCE PLATFORM
                     </div>
-                    <div class="header-icon">↗</div>
+
+                    <h1>
+                        Welcome to
+                        <span>MarketPulse 500</span>
+                    </h1>
+
+                    <p class="header-description">
+                        Your workspace for exploring NIFTY 500
+                        market data, industry trends and stock performance.
+                    </p>
                 </div>
 
-                <div class="welcome-hero">
-                    <div class="hero-content">
-                        <div class="hero-tag">
-                            ✦ DATA-DRIVEN MARKET EXPLORATION
-                        </div>
-
-                        <h2>
-                            Understand the market.
-                            <span>Look beyond the numbers.</span>
-                        </h2>
-
-                        <p>
-                            Explore stock performance, discover industry
-                            patterns and analyze market movements through
-                            an interactive analytics platform.
-                        </p>
-                    </div>
-
-                    <div class="hero-illustration">
-                        <div class="illustration-circle">
-                            <span style="font-size:75px;">📈</span>
-                        </div>
-                        <div class="floating-label">
-                            ✦ Market Analytics
-                        </div>
-                    </div>
-                </div>
-
-                <div class="features-section">
-                    <div class="section-heading">
-                        <h2>Explore your workspace</h2>
-                        <span class="feature-count">05 MODULES</span>
-                    </div>
-
-                    <div class="feature-grid">
-
-                        <div class="feature-card">
-                            <div class="feature-icon">▥</div>
-                            <h3>Market Dashboard</h3>
-                            <p>
-                                Explore market performance, industry
-                                distribution and top gainers and losers.
-                            </p>
-                            <div class="feature-link">Market Overview →</div>
-                        </div>
-
-                        <div class="feature-card">
-                            <div class="feature-icon">▤</div>
-                            <h3>Dataset Explorer</h3>
-                            <p>
-                                Search, filter and inspect the NIFTY 500
-                                stock dataset.
-                            </p>
-                            <div class="feature-link">Explore Dataset →</div>
-                        </div>
-
-                        <div class="feature-card">
-                            <div class="feature-icon">⌁</div>
-                            <h3>Stock Analysis</h3>
-                            <p>
-                                Examine individual stock prices and
-                                trading range metrics.
-                            </p>
-                            <div class="feature-link">Analyze Stocks →</div>
-                        </div>
-
-                        <div class="feature-card">
-                            <div class="feature-icon">✧</div>
-                            <h3>Investment Insights</h3>
-                            <p>
-                                Apply transparent screening rules to
-                                identify stocks matching selected criteria.
-                            </p>
-                            <div class="feature-link">Explore Insights →</div>
-                        </div>
-
-                        <div class="feature-card">
-                            <div class="feature-icon">◉</div>
-                            <h3>Data Infrastructure</h3>
-                            <p>
-                                Data is loaded from PostgreSQL through
-                                the project's analytics pipeline.
-                            </p>
-                            <div class="feature-link">PostgreSQL Connected</div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="home-footer">
-                    <div>MarketPulse 500 · Market Intelligence</div>
-                    <div>Snapshot-based analytics platform</div>
+                <div class="header-icon">
+                    ↗
                 </div>
 
             </div>
-            """,
-            unsafe_allow_html=True
-        )
+
+            <div class="welcome-hero">
+
+                <div class="hero-content">
+
+                    <div class="hero-tag">
+                        ✦ DATA-DRIVEN MARKET EXPLORATION
+                    </div>
+
+                    <h2>
+                        Understand the market.
+                        <span>Look beyond the numbers.</span>
+                    </h2>
+
+                    <p>
+                        Explore stock performance, discover industry
+                        patterns and analyze market movements through
+                        an interactive analytics platform.
+                    </p>
+
+                </div>
+
+                <div class="hero-illustration">
+
+                    <div class="illustration-circle">
+                        <span style="font-size:75px;">📈</span>
+                    </div>
+
+                    <div class="floating-label">
+                        ✦ Market Analytics
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        """
+    )
+
+    # --------------------------------------------------------
+    # FEATURE CARDS
+    # --------------------------------------------------------
+
+    st.markdown("### Explore your workspace")
+
+    st.caption("05 MODULES")
+
+    feature_cards = [
+        {
+            "icon": "▥",
+            "title": "Market Dashboard",
+            "description": (
+                "Explore market performance, industry distribution "
+                "and top gainers and losers."
+            ),
+            "destination": "Market Overview",
+            "button": "Open Market Dashboard →"
+        },
+        {
+            "icon": "▤",
+            "title": "Dataset Explorer",
+            "description": (
+                "Search, filter and inspect the NIFTY 500 stock dataset."
+            ),
+            "destination": "Dataset Explorer",
+            "button": "Explore Dataset →"
+        },
+        {
+            "icon": "⌁",
+            "title": "Stock Analysis",
+            "description": (
+                "Examine individual stock prices and trading range metrics."
+            ),
+            "destination": "Stock Analysis",
+            "button": "Analyze Stocks →"
+        },
+        {
+            "icon": "✧",
+            "title": "Investment Insights",
+            "description": (
+                "Apply transparent screening rules to identify stocks "
+                "matching selected criteria."
+            ),
+            "destination": "Investment Insights",
+            "button": "Explore Insights →"
+        },
+        {
+            "icon": "◉",
+            "title": "Data Infrastructure",
+            "description": (
+                "Stock information is loaded from PostgreSQL "
+                "through the project's analytics pipeline."
+            ),
+            "destination": None,
+            "button": "PostgreSQL Connected"
+        }
+    ]
+
+    # Display three cards per row.
+    for start in range(0, len(feature_cards), 3):
+
+        columns = st.columns(3, gap="medium")
+
+        current_cards = feature_cards[start:start + 3]
+
+        for column, card in zip(columns, current_cards):
+
+            with column:
+
+                with st.container(border=True):
+
+                    st.markdown(
+                        f"### {card['icon']} {card['title']}"
+                    )
+
+                    st.write(card["description"])
+
+                    st.write("")
+
+                    if card["destination"] is not None:
+
+                        st.button(
+                            card["button"],
+                            key=f"home_{card['destination']}",
+                            use_container_width=True,
+                            on_click=navigate_to,
+                            args=(card["destination"],)
+                        )
+
+                    else:
+
+                        st.button(
+                            card["button"],
+                            key="home_infrastructure",
+                            use_container_width=True,
+                            disabled=True
+                        )
+
+    st.divider()
+
+    st.caption(
+        "MarketPulse 500 · Market Intelligence · "
+        "Snapshot-based analytics platform"
+    )
 
 
-# ==================================================
-# MARKET OVERVIEW
-# ==================================================
+# ============================================================
+# 8. SIDEBAR
+# ============================================================
+
+with st.sidebar:
+
+    # Use st.html instead of st.markdown for raw HTML.
+    st.html(
+        """
+        <div class="brand">
+
+            <div class="brand-icon">
+                ↗
+            </div>
+
+            <div class="brand-details">
+
+                <div class="brand-name">
+                    MarketPulse
+                </div>
+
+                <div class="brand-subtitle">
+                    500 INTELLIGENCE
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="nav-heading">
+            WORKSPACE
+        </div>
+        """
+    )
+
+    page = st.radio(
+        "Navigation",
+        PAGE_OPTIONS,
+        key=NAVIGATION_KEY,
+        label_visibility="collapsed",
+        on_change=sync_sidebar_navigation
+    )
+
+    st.divider()
+
+    st.markdown("**DATA SOURCE**")
+
+    st.success("PostgreSQL Connected")
+
+    st.caption(
+        f"{total_stocks:,} stock records loaded"
+    )
+
+    if st.button(
+        "↻ Refresh Market Data",
+        use_container_width=True
+    ):
+        load_stock_data.clear()
+        st.rerun()
+
+    st.divider()
+
+    st.html(
+        """
+        <div class="sidebar-footer">
+
+            <div class="footer-avatar">
+                MP
+            </div>
+
+            <div>
+                <strong>MarketPulse 500</strong>
+                <span>Market Intelligence Platform</span>
+            </div>
+
+        </div>
+        """
+    )
+
+
+# ============================================================
+# 9. HOME PAGE ROUTING
+# ============================================================
+
+if page == "Home":
+
+    render_home_page()
+
+
+# ============================================================
+# 10. MARKET OVERVIEW
+# ============================================================
 
 elif page == "Market Overview":
 
@@ -382,22 +505,32 @@ elif page == "Market Overview":
 
     c1, c2, c3, c4 = st.columns(4)
 
-    c1.metric("Total Stocks", f"{total_stocks:,}")
-    c2.metric("Industries", f"{total_industries:,}")
-    c3.metric("Market Gainers", f"{gainers_count:,}")
-    c4.metric("Market Losers", f"{losers_count:,}")
+    c1.metric(
+        "Total Stocks",
+        f"{total_stocks:,}"
+    )
+
+    c2.metric(
+        "Industries",
+        f"{total_industries:,}"
+    )
+
+    c3.metric(
+        "Market Gainers",
+        f"{gainers_count:,}"
+    )
+
+    c4.metric(
+        "Market Losers",
+        f"{losers_count:,}"
+    )
 
     st.divider()
 
-    st.markdown(
-        '<div class="section-heading">Industry Distribution</div>',
-        unsafe_allow_html=True
-    )
+    st.markdown("### Industry Distribution")
 
-    st.markdown(
-        '<div class="section-caption">Number of stocks represented '
-        'across different industries.</div>',
-        unsafe_allow_html=True
+    st.caption(
+        "Number of stocks represented across different industries."
     )
 
     industry_data = (
@@ -427,7 +560,10 @@ elif page == "Market Overview":
             plot_bgcolor="rgba(0,0,0,0)"
         )
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(
+            fig,
+            use_container_width=True
+        )
 
     with stats_col:
 
@@ -442,15 +578,10 @@ elif page == "Market Overview":
 
     st.divider()
 
-    st.markdown(
-        '<div class="section-heading">Market Movers</div>',
-        unsafe_allow_html=True
-    )
+    st.markdown("### Market Movers")
 
-    st.markdown(
-        '<div class="section-caption">Stocks with the strongest '
-        'positive and negative percentage changes.</div>',
-        unsafe_allow_html=True
+    st.caption(
+        "Stocks with the strongest positive and negative percentage changes."
     )
 
     gainers = (
@@ -475,7 +606,9 @@ elif page == "Market Overview":
     ]
 
     with gain_col:
+
         st.markdown("#### 🟢 Top 5 Gainers")
+
         st.dataframe(
             gainers[display_columns],
             use_container_width=True,
@@ -483,7 +616,9 @@ elif page == "Market Overview":
         )
 
     with loss_col:
+
         st.markdown("#### 🔴 Top 5 Losers")
+
         st.dataframe(
             losers[display_columns],
             use_container_width=True,
@@ -491,14 +626,14 @@ elif page == "Market Overview":
         )
 
     st.caption(
-        "Snapshot-based market analytics. Figures represent the loaded "
-        "dataset, not live exchange prices."
+        "Snapshot-based market analytics. These figures represent "
+        "the loaded dataset, not live exchange prices."
     )
 
 
-# ==================================================
-# DATASET EXPLORER
-# ==================================================
+# ============================================================
+# 11. DATASET EXPLORER
+# ============================================================
 
 elif page == "Dataset Explorer":
 
@@ -513,7 +648,9 @@ elif page == "Dataset Explorer":
         placeholder="Example: RELIANCE"
     )
 
-    industries = sorted(df["industry"].dropna().unique().tolist())
+    industries = sorted(
+        df["industry"].dropna().unique().tolist()
+    )
 
     selected_industries = st.multiselect(
         "Filter by industry",
@@ -523,22 +660,33 @@ elif page == "Dataset Explorer":
     filtered_df = df.copy()
 
     if search:
+
+        company_match = (
+            filtered_df["company_name"]
+            .astype("string")
+            .str.contains(search, case=False, na=False)
+        )
+
+        symbol_match = (
+            filtered_df["symbol"]
+            .astype("string")
+            .str.contains(search, case=False, na=False)
+        )
+
         filtered_df = filtered_df[
-            filtered_df["company_name"].str.contains(
-                search, case=False, na=False
-            )
-            |
-            filtered_df["symbol"].str.contains(
-                search, case=False, na=False
-            )
+            company_match | symbol_match
         ]
 
     if selected_industries:
+
         filtered_df = filtered_df[
             filtered_df["industry"].isin(selected_industries)
         ]
 
-    st.metric("Matching Stocks", len(filtered_df))
+    st.metric(
+        "Matching Stocks",
+        f"{len(filtered_df):,}"
+    )
 
     st.dataframe(
         filtered_df,
@@ -547,16 +695,16 @@ elif page == "Dataset Explorer":
     )
 
     st.download_button(
-        "Download Filtered Dataset",
+        label="Download Filtered Dataset",
         data=filtered_df.to_csv(index=False).encode("utf-8"),
         file_name="marketpulse_filtered_stocks.csv",
         mime="text/csv"
     )
 
 
-# ==================================================
-# STOCK ANALYSIS
-# ==================================================
+# ============================================================
+# 12. STOCK ANALYSIS
+# ============================================================
 
 elif page == "Stock Analysis":
 
@@ -566,45 +714,78 @@ elif page == "Stock Analysis":
         "Examine individual stock prices and trading range metrics."
     )
 
-    selected_symbol = st.selectbox(
-        "Select a stock",
-        sorted(df["symbol"].dropna().unique())
+    available_symbols = sorted(
+        df["symbol"].dropna().unique().tolist()
     )
 
-    stock = df[df["symbol"] == selected_symbol].iloc[0]
+    if not available_symbols:
+
+        st.warning("No stock symbols are available.")
+        st.stop()
+
+    selected_symbol = st.selectbox(
+        "Select a stock",
+        available_symbols
+    )
+
+    matching_stock = df[
+        df["symbol"] == selected_symbol
+    ]
+
+    if matching_stock.empty:
+
+        st.warning("No data found for the selected stock.")
+        st.stop()
+
+    stock = matching_stock.iloc[0]
 
     st.subheader(stock["company_name"])
-    st.caption(f'{stock["symbol"]} · {stock["industry"]}')
+
+    st.caption(
+        f'{stock["symbol"]} · {stock["industry"]}'
+    )
 
     c1, c2, c3, c4 = st.columns(4)
 
     c1.metric(
         "Last Traded Price",
-        f'₹{stock["last_traded_price"]:,.2f}'
-        if pd.notna(stock["last_traded_price"]) else "N/A"
+        (
+            f'₹{stock["last_traded_price"]:,.2f}'
+            if pd.notna(stock["last_traded_price"])
+            else "N/A"
+        )
     )
 
     c2.metric(
         "Previous Close",
-        f'₹{stock["previous_close"]:,.2f}'
-        if pd.notna(stock["previous_close"]) else "N/A"
+        (
+            f'₹{stock["previous_close"]:,.2f}'
+            if pd.notna(stock["previous_close"])
+            else "N/A"
+        )
     )
 
     c3.metric(
         "Change %",
-        f'{stock["change_pct"]:.2f}%'
-        if pd.notna(stock["change_pct"]) else "N/A"
+        (
+            f'{stock["change_pct"]:.2f}%'
+            if pd.notna(stock["change_pct"])
+            else "N/A"
+        )
     )
 
     c4.metric(
         "Daily Range",
-        f'₹{stock["daily_range"]:,.2f}'
-        if pd.notna(stock["daily_range"]) else "N/A"
+        (
+            f'₹{stock["daily_range"]:,.2f}'
+            if pd.notna(stock["daily_range"])
+            else "N/A"
+        )
     )
 
     st.divider()
 
-    st.markdown("#### Price Snapshot")
+    st.markdown("### Price Snapshot")
 
     price_data = pd.DataFrame({
         "Price Type": [
@@ -623,26 +804,35 @@ elif page == "Stock Analysis":
         ]
     }).dropna()
 
-    fig = px.bar(
-        price_data,
-        x="Price Type",
-        y="Price",
-        color="Price Type",
-        color_discrete_sequence=px.colors.sequential.Greens
-    )
+    if price_data.empty:
 
-    fig.update_layout(
-        showlegend=False,
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)"
-    )
+        st.warning("Price information is unavailable.")
 
-    st.plotly_chart(fig, use_container_width=True)
+    else:
+
+        fig = px.bar(
+            price_data,
+            x="Price Type",
+            y="Price",
+            color="Price Type",
+            color_discrete_sequence=px.colors.sequential.Greens
+        )
+
+        fig.update_layout(
+            showlegend=False,
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)"
+        )
+
+        st.plotly_chart(
+            fig,
+            use_container_width=True
+        )
 
 
-# ==================================================
-# INVESTMENT INSIGHTS
-# ==================================================
+# ============================================================
+# 13. INVESTMENT INSIGHTS
+# ============================================================
 
 elif page == "Investment Insights":
 
@@ -676,7 +866,10 @@ elif page == "Investment Insights":
         ascending=False
     )
 
-    st.metric("Stocks Matching Criteria", len(screened))
+    st.metric(
+        "Stocks Matching Criteria",
+        f"{len(screened):,}"
+    )
 
     st.dataframe(
         screened[

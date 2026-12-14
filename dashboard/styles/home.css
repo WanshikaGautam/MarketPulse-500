@@ -1,280 +1,567 @@
 
+/* ==================================================
+   MARKETPULSE 500 — HOME PAGE
+   Theme: Ivory & Emerald
+================================================== */
+
 .home-page {
-  max-width: 1500px;
-  margin: 0 auto;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    color: var(--text);
 }
 
+
+/* ==================================================
+   HOME HEADER
+================================================== */
+
 .home-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
 }
 
 .eyebrow {
-  color: var(--primary-dark);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.7px;
-  margin-bottom: 10px;
+    color: var(--primary-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    margin-bottom: 10px;
 }
 
 .home-header h1 {
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(25px, 3vw, 34px);
-  font-weight: 700;
-  letter-spacing: -1px;
+    font-family: var(--font-heading);
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1.2px;
 }
 
 .home-header h1 span {
-  color: var(--primary-dark);
+    color: var(--primary-dark);
 }
 
 .header-description {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 9px;
-  line-height: 1.7;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
+    line-height: 1.8;
+    max-width: 700px;
 }
 
 .header-icon {
-  width: 55px;
-  height: 55px;
-  border-radius: 17px;
-  background: var(--primary-light);
-  color: var(--primary-dark);
-  display: grid;
-  place-items: center;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 17px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: 600;
+    transition: transform 0.25s ease;
 }
 
+.header-icon:hover {
+    transform: translateY(-3px) rotate(5deg);
+}
+
+
+/* ==================================================
+   WELCOME HERO
+================================================== */
+
 .welcome-hero {
-  min-height: 310px;
-  background: linear-gradient(110deg, #e2ebe1, #f0f1e9);
-  border-radius: 22px;
-  padding: 40px 44px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  overflow: hidden;
-  position: relative;
+    min-height: 300px;
+    background: linear-gradient(
+        110deg,
+        #E3EEE5 0%,
+        #EDF3EA 55%,
+        #F1F2E9 100%
+    );
+    border: 1px solid rgba(22, 133, 107, 0.07);
+    border-radius: 22px;
+    padding: 42px 44px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+
+    overflow: hidden;
+    position: relative;
+}
+
+.welcome-hero::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(22, 133, 107, 0.08);
+    right: 90px;
+    top: -150px;
+    pointer-events: none;
 }
 
 .hero-content {
-  max-width: 590px;
-  position: relative;
-  z-index: 2;
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
 }
 
 .hero-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  background: rgba(255, 255, 255, 0.65);
-  color: var(--primary-dark);
-  border-radius: 30px;
-  padding: 8px 12px;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    background: rgba(255, 255, 255, 0.75);
+    color: var(--primary-dark);
+
+    border: 1px solid rgba(22, 133, 107, 0.08);
+    border-radius: 30px;
+    padding: 9px 13px;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
 .hero-content h2 {
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(27px, 3.3vw, 39px);
-  line-height: 1.2;
-  margin: 22px 0 14px;
-  letter-spacing: -1px;
+    font-family: var(--font-heading);
+    font-size: clamp(27px, 3.3vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 22px 0 15px;
+    letter-spacing: -1.2px;
 }
 
 .hero-content h2 span {
-  color: var(--primary-dark);
+    color: var(--primary-dark);
 }
 
 .hero-content > p {
-  color: #68746a;
-  font-size: 13px;
-  line-height: 1.8;
-  max-width: 490px;
+    color: #68776D;
+    font-size: 13px;
+    line-height: 1.85;
+    max-width: 490px;
 }
 
-.hero-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--primary-dark);
-  color: white;
-  padding: 13px 18px;
-  border-radius: 10px;
-  margin-top: 23px;
-  font-size: 12px;
-  font-weight: 600;
-  transition: 0.2s ease;
-}
 
-.hero-button:hover {
-  background: #405a46;
-  transform: translateY(-2px);
-}
+/* ==================================================
+   HERO ILLUSTRATION
+================================================== */
 
 .hero-illustration {
-  width: 220px;
-  height: 220px;
-  margin-right: 45px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.38);
-  display: grid;
-  place-items: center;
-  position: relative;
-  color: var(--primary-dark);
+    width: 220px;
+    height: 220px;
+    min-width: 180px;
+    margin-right: 45px;
+
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.42);
+
+    display: grid;
+    place-items: center;
+
+    position: relative;
+    z-index: 1;
 }
 
 .illustration-circle {
-  width: 155px;
-  height: 155px;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 35px;
-  transform: rotate(-8deg);
-  display: grid;
-  place-items: center;
+    width: 155px;
+    height: 155px;
+
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 35px;
+
+    transform: rotate(-8deg);
+
+    display: grid;
+    place-items: center;
+
+    box-shadow: 0 12px 35px rgba(23, 43, 77, 0.05);
 }
 
 .illustration-circle svg {
-  transform: rotate(8deg);
+    transform: rotate(8deg);
 }
 
 .floating-label {
-  position: absolute;
-  bottom: 12px;
-  right: -35px;
-  background: white;
-  padding: 11px 14px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 10px;
-  font-weight: 600;
-  box-shadow: 0 8px 25px rgba(60, 75, 55, 0.08);
+    position: absolute;
+    bottom: 12px;
+    right: -35px;
+
+    background: #FFFFFF;
+    color: var(--primary-dark);
+
+    padding: 11px 14px;
+    border: 1px solid rgba(22, 133, 107, 0.06);
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    box-shadow: 0 8px 25px rgba(23, 43, 77, 0.08);
 }
 
+
+/* ==================================================
+   FEATURES SECTION
+================================================== */
+
 .features-section {
-  margin-top: 38px;
+    margin-top: 40px;
 }
 
 .section-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  margin-bottom: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 21px;
 }
 
 .section-heading h2 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 22px;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
 }
 
 .feature-count {
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 1px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    white-space: nowrap;
 }
+
+
+/* ==================================================
+   FEATURE GRID
+================================================== */
 
 .feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 17px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    align-items: stretch;
 }
 
+
+/* ==================================================
+   FEATURE CARDS
+================================================== */
+
 .feature-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 23px;
-  min-height: 205px;
-  display: flex;
-  flex-direction: column;
-  transition: 0.2s ease;
+    min-width: 0;
+    min-height: 220px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    padding: 23px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
 }
 
 .feature-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(50, 60, 45, 0.06);
-  border-color: #d4dfd3;
+    transform: translateY(-5px);
+
+    background: #FFFFFF;
+    border-color: rgba(22, 133, 107, 0.38);
+
+    box-shadow:
+        0 12px 28px rgba(23, 43, 77, 0.07),
+        0 3px 8px rgba(22, 133, 107, 0.04);
 }
+
+
+/* ==================================================
+   FEATURE ICON
+================================================== */
 
 .feature-icon {
-  width: 43px;
-  height: 43px;
-  background: var(--primary-light);
-  color: var(--primary-dark);
-  display: grid;
-  place-items: center;
-  border-radius: 13px;
-  margin-bottom: 18px;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+
+    background: var(--primary-light);
+    color: var(--primary-dark);
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 13px;
+    margin-bottom: 18px;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
 }
 
+.feature-card:hover .feature-icon {
+    background: #D5EDE2;
+    transform: scale(1.06);
+}
+
+
+/* ==================================================
+   FEATURE TEXT
+================================================== */
+
 .feature-card h3 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 16px;
-  margin-bottom: 9px;
+    font-family: var(--font-heading);
+    color: var(--text);
+
+    font-size: 16px;
+    font-weight: 650;
+
+    line-height: 1.4;
+    margin-bottom: 9px;
 }
 
 .feature-card > p {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.8;
-  margin-bottom: 17px;
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.85;
+
+    margin-bottom: 18px;
+    flex-grow: 0;
 }
+
+
+/* ==================================================
+   FEATURE LINK
+================================================== */
 
 .feature-link {
-  margin-top: auto;
-  color: var(--primary-dark);
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11px;
-  font-weight: 700;
+    margin-top: auto;
+
+    color: var(--primary-dark);
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    transition:
+        color 0.2s ease,
+        gap 0.2s ease;
 }
 
+.feature-card:hover .feature-link {
+    color: var(--primary);
+    gap: 11px;
+}
+
+
+/* ==================================================
+   HOME FOOTER
+================================================== */
+
 .home-footer {
-  border-top: 1px solid var(--border);
-  margin-top: 35px;
-  padding: 20px 0;
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 10px;
+    border-top: 1px solid var(--border);
+
+    margin-top: 38px;
+    padding: 21px 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    color: var(--muted);
+    font-size: 10px;
 }
 
 .home-footer > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* ==================================================
+   RESPONSIVE — TABLETS / SMALL LAPTOPS
+================================================== */
+
+@media (max-width: 1100px) {
+
+    .welcome-hero {
+        padding: 35px;
+    }
+
+    .hero-illustration {
+        margin-right: 15px;
+        transform: scale(0.85);
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ==================================================
+   RESPONSIVE — MOBILE
+================================================== */
+
+@media (max-width: 650px) {
+
+    .home-header {
+        align-items: flex-start;
+        margin-bottom: 24px;
+    }
+
+    .home-header h1 {
+        font-size: 27px;
+    }
+
+    .header-icon {
+        width: 43px;
+        height: 43px;
+        border-radius: 13px;
+    }
+
+    .welcome-hero {
+        min-height: auto;
+        padding: 27px 23px;
+        border-radius: 18px;
+    }
+
+    .hero-illustration {
+        display: none;
+    }
+
+    .hero-content h2 {
+        font-size: 29px;
+        margin-top: 19px;
+    }
+
+    .features-section {
+        margin-top: 30px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .feature-card {
+        min-height: 195px;
+        padding: 21px;
+    }
+
+    .home-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+
+/* ==================================================
+   ACCESSIBILITY — REDUCED MOTION
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .feature-card,
+    .feature-icon,
+    .feature-link,
+    .header-icon {
+        transition: none;
+    }
+
+    .feature-card:hover,
+    .header-icon:hover {
+        transform: none;
+    }
+}
+/* Make Home feature cards clickable */
+a.feature-card-link {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-@media (max-width: 1000px) {
-  .hero-illustration {
-    margin-right: 15px;
-    transform: scale(0.85);
-  }
+a.feature-card-link:hover {
+  text-decoration: none;
 }
 
-@media (max-width: 760px) {
-  .welcome-hero {
-    padding: 28px;
-  }
+/* =========================================
+   HOME PAGE - STREAMLIT NAVIGATION CARDS
+========================================= */
 
-  .hero-illustration {
-    display: none;
-  }
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 8px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
 
-  .feature-grid {
-    grid-template-columns: 1fr;
-  }
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+}
 
-  .home-footer {
-    flex-direction: column;
-    gap: 12px;
-  }
+/* Home page navigation buttons */
+
+.stButton > button {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+}
+
+/* Disabled infrastructure button */
+
+.stButton > button:disabled {
+    background: #F0F3F0;
+    color: var(--muted);
+    border-color: var(--border);
+    opacity: 1;
 }

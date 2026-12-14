@@ -1,154 +1,347 @@
 
-.sidebar {
-  width: 255px;
-  height: 100vh;
-  background: var(--sidebar);
-  padding: 30px 20px;
-  display: flex;
-  flex-direction: column;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 10;
-  border-right: 1px solid rgba(0, 0, 0, 0.025);
+/* ==================================================
+   MARKETPULSE 500 — SIDEBAR
+   Theme: Ivory & Emerald
+================================================== */
+
+
+/* ==================================================
+   STREAMLIT SIDEBAR CONTAINER
+================================================== */
+
+[data-testid="stSidebar"] {
+    background: #FFFFFF;
+    border-right: 1px solid var(--border);
 }
 
+[data-testid="stSidebar"] > div:first-child {
+    padding: 28px 18px 22px;
+}
+
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    gap: 0.65rem;
+}
+
+
+/* ==================================================
+   BRAND
+================================================== */
+
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 52px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 38px;
+    padding: 4px 0;
 }
 
 .brand-icon {
-  width: 43px;
-  height: 43px;
-  background: var(--primary-light);
-  color: var(--primary-dark);
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+
+    background: var(--primary-light);
+    color: var(--primary-dark);
+
+    border: 1px solid rgba(22, 133, 107, 0.07);
+    border-radius: 14px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    transition: transform 0.2s ease;
 }
 
-.brand h2 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 20px;
-  font-weight: 700;
+.brand-icon:hover {
+    transform: translateY(-2px);
 }
 
-.brand span {
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  color: var(--muted);
+.brand-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
 }
+
+.brand-name {
+    font-family: var(--font-heading);
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+.brand-subtitle {
+    color: var(--muted);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+}
+
+
+/* ==================================================
+   NAVIGATION HEADING
+================================================== */
 
 .nav-heading {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  color: var(--muted);
-  margin: 0 0 15px 10px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+
+    color: var(--muted);
+
+    margin: 0 0 13px 8px;
 }
 
-.navigation {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+
+/* ==================================================
+   STREAMLIT RADIO NAVIGATION
+================================================== */
+
+[data-testid="stSidebar"] [data-testid="stRadio"] {
+    margin-top: 0;
+    margin-bottom: 10px;
 }
 
-.nav-item {
-  border: none;
-  background: transparent;
-  color: #777e75;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 13px 12px;
-  border-radius: 11px;
-  text-align: left;
-  font-size: 13px;
-  transition: 0.2s ease;
-  cursor: pointer;
+[data-testid="stSidebar"] [data-testid="stRadio"] > label {
+    display: none;
 }
 
-.nav-item:hover {
-  background: rgba(255, 255, 255, 0.55);
-  color: var(--primary-dark);
+[data-testid="stSidebar"] [data-testid="stRadio"] > div {
+    gap: 5px;
 }
 
-.nav-item.active {
-  background: #ffffff;
-  color: var(--primary-dark);
-  font-weight: 700;
-  box-shadow: 0 3px 12px rgba(50, 60, 45, 0.04);
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding: 9px 12px;
+    margin: 0;
+
+    border-radius: 11px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
 }
 
-.sidebar-bottom {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: #F0F5F1;
+    color: var(--primary-dark);
 }
+
+/* Radio indicator */
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label > div:first-child {
+    flex-shrink: 0;
+}
+
+/* Selected navigation item */
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+/* Radio indicator color */
+
+[data-testid="stSidebar"] [data-testid="stRadio"] input {
+    accent-color: var(--primary);
+}
+
+
+/* ==================================================
+   SIDEBAR DIVIDERS
+================================================== */
+
+[data-testid="stSidebar"] hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+    opacity: 1;
+}
+
+
+/* ==================================================
+   DATA SOURCE SECTION
+================================================== */
+
+[data-testid="stSidebar"] .stMarkdown strong {
+    color: var(--text);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+/* PostgreSQL connection status */
+
+[data-testid="stSidebar"] [data-testid="stAlert"] {
+    background: #EFF8F3;
+    border: 1px solid #DCEFE4;
+    border-radius: 11px;
+    color: var(--primary-dark);
+    padding: 11px 12px;
+}
+
+[data-testid="stSidebar"] [data-testid="stAlert"] p {
+    color: var(--primary-dark);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Stock record caption */
+
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* ==================================================
+   REFRESH BUTTON
+================================================== */
+
+[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+    min-height: 39px;
+
+    background: #FFFFFF;
+    color: var(--primary-dark);
+
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+[data-testid="stSidebar"] .stButton > button:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+[data-testid="stSidebar"] .stButton > button:focus {
+    box-shadow: 0 0 0 2px rgba(22, 133, 107, 0.15);
+}
+
+
+/* ==================================================
+   SIDEBAR FOOTER
+================================================== */
 
 .sidebar-footer {
-  border-top: 1px solid #d8d9d1;
-  margin-top: 20px;
-  padding-top: 20px;
-  display: flex;
-  align-items: center;
-  gap: 11px;
+    border-top: 1px solid var(--border);
+
+    margin-top: 25px;
+    padding-top: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
 }
 
 .footer-avatar {
-  width: 37px;
-  height: 37px;
-  border-radius: 50%;
-  background: var(--primary);
-  color: white;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  font-weight: 700;
-  flex-shrink: 0;
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--primary);
+    color: #FFFFFF;
+
+    display: grid;
+    place-items: center;
+
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 700;
 }
 
-.sidebar-footer strong,
-.sidebar-footer span {
-  display: block;
-  font-size: 12px;
+.sidebar-footer strong {
+    display: block;
+
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .sidebar-footer span {
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 3px;
+    display: block;
+
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 4px;
 }
+
+
+/* ==================================================
+   RESPONSIVE SIDEBAR
+================================================== */
 
 @media (max-width: 760px) {
-  .sidebar {
-    width: 76px;
-    padding: 25px 10px;
-  }
 
-  .brand {
-    justify-content: center;
-    margin-bottom: 40px;
-  }
+    [data-testid="stSidebar"] > div:first-child {
+        padding: 20px 10px;
+    }
 
-  .brand-details,
-  .nav-heading,
-  .nav-item span,
-  .sidebar-footer > div:last-child {
-    display: none;
-  }
+    .brand {
+        justify-content: center;
+        margin-bottom: 30px;
+    }
 
-  .nav-item {
-    justify-content: center;
-    padding: 14px 5px;
-  }
+    .brand-details,
+    .nav-heading,
+    .sidebar-footer > div:last-child {
+        display: none;
+    }
 
-  .sidebar-footer {
-    justify-content: center;
-  }
+    .brand-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stRadio"] label {
+        justify-content: center;
+        padding: 10px 5px;
+    }
+
+    .sidebar-footer {
+        justify-content: center;
+    }
+}
+
+
+/* ==================================================
+   ACCESSIBILITY
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .brand-icon,
+    [data-testid="stSidebar"] .stButton > button,
+    [data-testid="stSidebar"] [data-testid="stRadio"] label {
+        transition: none;
+    }
 }

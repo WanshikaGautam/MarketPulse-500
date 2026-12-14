@@ -1,35 +1,78 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
 
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #30352f;
-  background: #f4f3ee;
+  color: #172B4D;
+  background: #F7F8F5;
 
-  --background: #f4f3ee;
-  --sidebar: #eae9e3;
-  --surface: #ffffff;
-  --primary: #829985;
-  --primary-dark: #536f59;
-  --primary-light: #e5ece5;
-  --text: #30352f;
-  --muted: #858b82;
-  --border: #e9e9e3;
+  /* Core backgrounds */
+  --background: #F7F8F5;
+  --sidebar: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-hover: #F0F5F1;
+  --surface-elevated: #FFFFFF;
+
+  /* Emerald palette */
+  --primary: #16856B;
+  --primary-dark: #116B56;
+  --primary-light: #E5F3ED;
+
+  /* Typography */
+  --text: #172B4D;
+  --text-secondary: #475569;
+  --muted: #84909C;
+
+  /* Additional accents */
+  --secondary: #D99A35;
+  --accent-blue: #3976B9;
+
+  /* Market indicators */
+  --positive: #16856B;
+  --negative: #DC5454;
+  --warning: #D99A35;
+
+  /* Borders and shadows */
+  --border: #E6EBE6;
+  --border-light: #D8E2DA;
+  --shadow: 0 4px 18px rgba(23, 43, 77, 0.06);
+
+  /* Font helpers */
+  --font-body: 'DM Sans', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
 }
 
+/* Reset */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   min-width: 320px;
   min-height: 100vh;
   background: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
 }
 
-button, input {
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Form controls */
+button, input, select, textarea {
   font: inherit;
 }
 
@@ -40,4 +83,37 @@ button {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Text selection */
+::selection {
+  background: #D5EDE2;
+  color: #116B56;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CDD8D0;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A8BBAE;
+}
+
+/* Financial numbers */
+.numeric,
+.market-value,
+.stock-price {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }

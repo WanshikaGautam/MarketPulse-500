@@ -1,0 +1,7 @@
+
+streamlit==1.68.0
+pandas
+plotly
+sqlalchemy==2.1.10
+psycopg2-binary==2.9.13
+python-dotenv==1.2.4
